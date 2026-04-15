@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Management System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Auth Overlay -->
+    <div id="auth-overlay" class="overlay active">
+        <div class="auth-card glass-panel">
+            <h2>Welcome Back</h2>
+            <p>Sign in to your account</p>
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="username" placeholder="Username (admin/vendor)" value="admin">
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" placeholder="Password" value="password">
+            </div>
+            <button class="btn btn-primary" onclick="login()">Sign In</button>
+        </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div id="app" class="hidden">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-boxes-packing"></i>
+                <span>VMS Pro</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" onclick="showSection('dashboard')"><i class="fa-solid fa-chart-pie"></i> Dashboard</li>
+                <li onclick="showSection('vendors')"><i class="fa-solid fa-users"></i> Vendors</li>
+                <li onclick="showSection('products')"><i class="fa-solid fa-box"></i> Products</li>
+                <li onclick="showSection('orders')"><i class="fa-solid fa-cart-shopping"></i> Orders</li>
+                <li onclick="showSection('payments')"><i class="fa-solid fa-credit-card"></i> Payments</li>
+            </ul>
+            <div class="logout" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header glass-panel">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="user-profile">
+                    <span id="current-user">Admin</span>
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="page-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                            <div class="stat-details">
+                                <h3>Total Vendors</h3>
+                                <p id="stat-vendors">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                            <div class="stat-details">
+                                <h3>Total Orders</h3>
+                                <p id="stat-orders">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel">
+                            <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div class="stat-details">
+                                <h3>Pending Payments</h3>
+                                <p id="stat-payments">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Vendors Section -->
+                <section id="vendors" class="page-section hidden">
+                    <div class="section-header">
+                        <h2>Vendor Management</h2>
+                        <button class="btn btn-primary" onclick="openModal('vendorModal')">+ Add Vendor</button>
+                    </div>
+                    <div class="table-container glass-panel">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Company</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vendor-table-body">
+                                <!-- Data populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Products Section -->
+                <section id="products" class="page-section hidden">
+                    <div class="section-header">
+                        <h2>Product Management</h2>
+                        <button class="btn btn-primary" onclick="openModal('productModal')">+ Add Product</button>
+                    </div>
+                    <div class="table-container glass-panel">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Vendor ID</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-table-body">
+                                <!-- Data populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Orders Section -->
+                <section id="orders" class="page-section hidden">
+                    <div class="section-header">
+                        <h2>Orders Management</h2>
+                        <button class="btn btn-primary" onclick="openModal('orderModal')">+ Create Order</button>
+                    </div>
+                    <div class="table-container glass-panel">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Vendor ID</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="order-table-body">
+                                <!-- Data populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Payments Section -->
+                <section id="payments" class="page-section hidden">
+                    <div class="section-header">
+                        <h2>Payments Tracking</h2>
+                    </div>
+                    <div class="table-container glass-panel">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Payment ID</th>
+                                    <th>Order ID</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payment-table-body">
+                                <!-- Data populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay hidden" id="vendorModal">
+        <div class="modal glass-panel">
+            <div class="modal-header">
+                <h3>Add New Vendor</h3>
+                <i class="fa-solid fa-xmark close" onclick="closeModal('vendorModal')"></i>
+            </div>
+            <form id="vendorForm" onsubmit="saveVendor(event)">
+                <input type="text" id="v_name" placeholder="Vendor Name" required>
+                <input type="text" id="v_company" placeholder="Company Name" required>
+                <input type="email" id="v_email" placeholder="Email" required>
+                <input type="text" id="v_phone" placeholder="Phone" required>
+                <input type="text" id="v_address" placeholder="Address">
+                <input type="text" id="v_gst" placeholder="GST Number" required>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Save Vendor</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Additional modals for Product/Order would follow a similar pattern here -->
+
+    <script src="app.js"></script>
+</body>
+</html>
